@@ -1,0 +1,26 @@
+{
+  "name": "devops-task-manager-backend",
+  "version": "1.0.0",
+  "description": "Express API for the DevOps Task Manager learning project",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "clearMocks": true
+  }
+}
