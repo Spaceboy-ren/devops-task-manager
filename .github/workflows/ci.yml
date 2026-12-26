@@ -1,5 +1,9 @@
 name: Task Manager CI
 
+permissions:
+  contents: read
+  packages: write
+
 on:
   push:
     branches: [main]
@@ -48,3 +52,28 @@ jobs:
       - name: Run tests
         run: npm test
         working-directory: backend
+  
+  build-and-push:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: |
+            ghcr.io/spaceboy-ren/devops-task-manager:latest
+            ghcr.io/spaceboy-ren/devops-task-manager:${{ github.sha }}
