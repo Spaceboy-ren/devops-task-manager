@@ -8,6 +8,8 @@ cp .env.example .env
 npm start
 ```
 
+The same server hosts the Task Club frontend at `http://localhost:3000`. It is a responsive, no-build dashboard for creating, completing, filtering, and deleting tasks. The browser app calls the API on the same origin, so no separate frontend server or CORS configuration is needed.
+
 Create the database and table before using task endpoints:
 
 ```sql

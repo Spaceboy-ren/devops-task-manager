@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    container_name: task-manager-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: task_manager
+    volumes:
+      - task-manager-data:/var/lib/postgresql/data
+    networks:
+      - task-manager-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskuser -d task_manager"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    image: ghcr.io/spaceboy-ren/devops-task-manager:latest
+    container_name: task-manager-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://taskuser:${DB_PASSWORD}@db:5432/task_manager
+      PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - task-manager-network
+
+volumes:
+  task-manager-data:
+
+networks:
+  task-manager-network:
+    driver: bridge
